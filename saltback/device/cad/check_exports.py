@@ -28,13 +28,16 @@ for p in meta["parts"]:
     vol = sum(s.Volume() for s in solids) / 1000
     m = trimesh.load(OUT / "stl" / f"{stem}.stl", force="mesh")
     ok_stl = m.is_watertight and m.is_winding_consistent and m.volume > 0
-    vol_ok = abs(vol - p["volume_cm3"]) <= max(0.15, 0.01 * p["volume_cm3"]) and abs(m.volume / 1000 - vol) <= max(0.2, 0.03 * vol)
+    # STEP keeps every body (they may touch or overlap); the STL is them fused into one printable solid.
+    vol_step = p.get("volume_step_cm3", p["volume_cm3"])
+    vol_ok = abs(vol - vol_step) <= max(0.15, 0.01 * vol_step) and abs(m.volume / 1000 - p["volume_cm3"]) <= max(0.2, 0.03 * p["volume_cm3"])
     bad += not (ok_step and ok_stl and vol_ok)
     print(f"{p['pn']:8s} {'ok' if ok_step else 'FAIL':>6s} {len(solids):6d} {vol:8.2f} | {'ok' if ok_stl else 'FAIL':>4s} {len(m.faces):7d} "
           f"{str(m.is_watertight):>10s} {m.volume / 1000:8.2f}{'' if vol_ok else '  VOLUME MISMATCH'}")
 asm = cq.importers.importStep(str(OUT / "saltback-node.step")).val()
-print(f"assembly STEP: {len(asm.Solids())} solids, valid={asm.isValid()}")
-bad += not asm.isValid()
+asm_ok = all(s.isValid() for s in asm.Solids())
+print(f"assembly STEP: {len(asm.Solids())} solids, every solid valid={asm_ok}")
+bad += not asm_ok
 raw = (OUT / "saltback-node.glb").read_bytes()
 magic, ver, length = struct.unpack("<4sII", raw[:12])
 jlen = struct.unpack("<I", raw[12:16])[0]

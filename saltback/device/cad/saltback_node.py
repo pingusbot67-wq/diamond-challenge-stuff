@@ -444,7 +444,7 @@ EXTRA = [
 ]
 
 
-def fix_glb(path, meta):
+def fix_glb(path, meta, rev="A"):
     """glTF is in metres and Y-up. OpenCASCADE already turns Z-up into Y-up on the root node; here the root is also
     scaled from millimetres to metres, and each part node gets its part number, name and material as extras."""
     import struct
@@ -456,7 +456,7 @@ def fix_glb(path, meta):
     for node in g["nodes"]:
         if node.get("name") == "saltback_node":
             node["scale"] = [0.001, 0.001, 0.001]
-            node["extras"] = {"units": "Model built in millimetres; scaled to metres for glTF.", "revision": "A"}
+            node["extras"] = {"units": "Model built in millimetres; scaled to metres for glTF.", "revision": rev}
         elif node.get("name") in by_node:
             p = by_node[node["name"]]
             node["extras"] = {"partNumber": p["pn"], "partName": p["name"], "material": p["material"], "subassembly": p["subName"]}

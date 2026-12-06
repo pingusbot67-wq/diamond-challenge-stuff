@@ -31,7 +31,8 @@ or Google Colab.
 - Rev B (current, from the owner's AliExpress parts list): CAD `device/cad/node_b.py` -> `device/out-b/` and
   `device/viewer/b/`; it also writes `web/device/parts-data.js` for the main site. Build guide `build/index.html` (images
   in `build/img/` are screenshots of the viewer). Firmware `firmware/saltback_node_b/` is untested on hardware.
-  The viewer loads Rev B by default; `#sb-...` part links open Rev A, `#b-...` Rev B.
+  Rev B is modelled in detail (finish-named bodies `<part>~<finish>`; the viewer maps finishes to materials) and has
+  drawings from `device/cad/drawings_b.py` in `device/drawings/`. The viewer loads Rev B by default; `#sb-...` part links open Rev A, `#b-...` Rev B.
 - Device: the CAD model lives in `device/cad/saltback_node.py` (CadQuery). Its viewer is a separate artifact,
   https://claude.ai/artifact/83HRbmsx6TSDZJ3TNaD3Jd, published from `device/viewer/` with `viewer.js`, `node-glb.js`
   (the GLB as base64; artifacts can't serve .glb/.stl/.step) and `parts.js`. The main site's Device page only links to it

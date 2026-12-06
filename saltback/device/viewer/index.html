@@ -1,28 +1,30 @@
 <meta charset="utf-8">
 <title>Saltback Drain Node</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Saltback drain node, Rev A: interactive CAD model, part breakdown, files and buy links.">
+<meta name="description" content="Saltback drain node: interactive CAD model with sections, measuring, part breakdown, drawings, files and buy links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: an engineering spec sheet. The model fills a calm grey stage on the left; a narrow panel on the right lists
-   the parts by sub-assembly and opens a spec card for the selected part. One accent: plow orange, the colour of the
-   printed TPU/ASA accent parts. Mono for part numbers and measurements. */
+/* Layout: a CAD workspace. The model fills a calm grey stage with a view toolbar on the left, a tool dock at the bottom and
+   a title block in the corner, like a drawing sheet. The right panel is the feature tree: parts by sub-assembly, each with
+   a visibility toggle, and a spec card for the selected part. One accent: plow orange. Mono for part numbers and sizes. */
 :root {
-  --bg: #eef0f2; --stage: #e6e9ec; --panel: #ffffff; --ink: #14171a; --muted: #5f6770; --faint: #8a929b;
-  --line: #e0e3e7; --line2: #cfd4d9; --accent: #e8590c; --accent-ink: #ffffff; --hover: #f5f6f7; --sel: #fff3ec;
+  --bg: #eef0f2; --stage: #e4e7ea; --panel: #ffffff; --ink: #14171a; --muted: #5f6770; --faint: #8a929b;
+  --line: #e0e3e7; --line2: #cfd4d9; --accent: #e8590c; --accent-ink: #ffffff; --hover: #f3f4f6; --sel: #fff3ec; --paper: #fbfbfa;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0f1113; --stage: #14171a; --panel: #181b1f; --ink: #eceef0; --muted: #9aa3ad; --faint: #6f7780;
-    --line: #262b30; --line2: #343a40; --accent: #ff7a33; --accent-ink: #14171a; --hover: #1e2226; --sel: #2a1f18; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #0f1113; --stage: #131619; --panel: #181b1f; --ink: #eceef0; --muted: #9aa3ad; --faint: #6f7780;
+    --line: #262b30; --line2: #343a40; --accent: #ff7a33; --accent-ink: #14171a; --hover: #1e2226; --sel: #2a1f18; --paper: #1d2125; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #0f1113; --stage: #14171a; --panel: #181b1f; --ink: #eceef0; --muted: #9aa3ad; --faint: #6f7780;
-  --line: #262b30; --line2: #343a40; --accent: #ff7a33; --accent-ink: #14171a; --hover: #1e2226; --sel: #2a1f18; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #0f1113; --stage: #131619; --panel: #181b1f; --ink: #eceef0; --muted: #9aa3ad; --faint: #6f7780;
+  --line: #262b30; --line2: #343a40; --accent: #ff7a33; --accent-ink: #14171a; --hover: #1e2226; --sel: #2a1f18; --paper: #1d2125; color-scheme: dark; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
@@ -31,20 +33,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 .app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100%; }
-.stage { position: relative; background: radial-gradient(120% 90% at 50% 35%, var(--panel) 0%, var(--stage) 70%); min-height: 0; overflow: hidden; }
+.stage { position: relative; background: radial-gradient(120% 90% at 50% 35%, var(--panel) 0%, var(--stage) 72%); min-height: 0; overflow: hidden; }
 .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.brand { position: absolute; top: 18px; left: max(20px, env(safe-area-inset-left, 0px)); display: flex; align-items: baseline; gap: 10px; pointer-events: none; }
+.stage.measuring canvas { cursor: crosshair; }
+.brand { position: absolute; top: 16px; left: max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: baseline; gap: 10px; pointer-events: none; }
 .brand b { font-weight: 600; font-size: 15px; letter-spacing: .01em; }
 .brand .rev { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line2); padding: 1px 6px; border-radius: 3px; letter-spacing: .04em; }
-.hint { position: absolute; top: 20px; right: 20px; font-size: 12px; color: var(--faint); pointer-events: none; }
+
+/* panels floating on the stage share one look */
+.float { background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.views { position: absolute; top: 52px; left: max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 8px; }
+.views button, .dock button, .secp button { border: 0; background: none; padding: 6px 10px; border-radius: 5px; font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: left; }
+.views button:hover, .dock button:hover, .secp button:hover { color: var(--ink); background: var(--hover); }
+.views button[aria-pressed="true"], .dock button[aria-pressed="true"], .secp button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.views kbd { font: 400 10.5px var(--mono); color: var(--faint); margin-left: 8px; float: right; }
+.views button[aria-pressed="true"] kbd { color: inherit; opacity: .6; }
+.views .sep, .dock .sep { background: var(--line); }
+.views .sep { height: 1px; margin: 3px 4px; }
+.dock { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px;
+  border-radius: 10px; max-width: calc(100% - 24px); overflow-x: auto; }
+.dock .sep { width: 1px; align-self: stretch; margin: 5px 3px; flex: none; }
+.dock .seg { display: flex; gap: 2px; }
+.dock label { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+input[type="range"] { accent-color: var(--accent); width: 110px; }
+.secp { position: absolute; left: 50%; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 52px); transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
+  padding: 4px 6px; border-radius: 10px; font-size: 12.5px; }
+.secp .k { color: var(--muted); padding: 0 6px; }
+.secp output { font: 500 12px var(--mono); min-width: 92px; text-align: right; padding-right: 6px; }
+.secp input[type="range"] { width: 160px; }
+.tblock { position: absolute; top: 16px; right: 16px; display: grid; grid-template-columns: auto auto auto; border-radius: 4px; overflow: hidden; font-size: 11.5px;
+  background: var(--line); gap: 1px; border: 1px solid var(--line2); box-shadow: none; pointer-events: none; }
+.tblock div { background: var(--paper); padding: 4px 9px 5px; min-width: 0; }
+.tblock span { display: block; font: 500 9.5px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+.tblock b { font-weight: 500; white-space: nowrap; }
+.tblock .wide { grid-column: span 3; }
+.tblock .wide b { display: block; max-width: 330px; overflow: hidden; text-overflow: ellipsis; }
+.hint { position: absolute; right: 18px; top: 140px; font-size: 11.5px; color: var(--faint); pointer-events: none; text-align: right; line-height: 1.6; }
 .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line2); padding: 4px 8px; border-radius: 4px; font-size: 12px; white-space: nowrap; transform: translate(12px, -50%); z-index: 3; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
 .tip .mono { color: var(--accent); margin-right: 6px; }
-.dock { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 4px; padding: 4px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.08); max-width: calc(100% - 32px); overflow-x: auto; }
-.dock button { border: 0; background: none; padding: 7px 13px; border-radius: 999px; font-size: 13px; white-space: nowrap; color: var(--muted); }
-.dock button:hover { color: var(--ink); background: var(--hover); }
-.dock button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
-.dock .sep { width: 1px; background: var(--line); margin: 6px 2px; }
+.mlabel { position: absolute; transform: translate(-50%, -140%); pointer-events: none; background: var(--ink); color: var(--panel); padding: 3px 8px; border-radius: 4px; font: 500 12px var(--mono); white-space: nowrap; z-index: 3; }
+.mlabel small { opacity: .7; font-weight: 400; margin-left: 6px; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
 
 aside { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; min-height: 0; padding-block: 20px 40px; }
@@ -73,51 +101,93 @@ h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-
 .card .note { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
 .card dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); margin: 0; padding: 10px 16px; gap: 5px 12px; font-size: 13px; }
 .card dt { color: var(--muted); } .card dd { margin: 0; }
+.fins { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.fins span { display: inline-flex; align-items: center; gap: 5px; font: 400 11.5px var(--mono); color: var(--muted); }
+.fins i { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,.18); }
 .card .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 14px; }
 .close { float: right; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 2px 4px; }
 
-.group { margin-top: 22px; }
+.treehead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; font-size: 12px; color: var(--muted); }
+.treehead button { border: 0; background: none; color: var(--accent); font-size: 12px; padding: 0; }
+.group { margin-top: 16px; }
 .group h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 .group h3 .mono { font-weight: 400; letter-spacing: .02em; }
-.row { display: grid; grid-template-columns: 10px 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none;
-  padding: 7px 8px; margin: 0 -8px; border-radius: 5px; width: calc(100% + 16px); }
-.row:hover { background: var(--hover); }
-.row[aria-current="true"] { background: var(--sel); }
+.rw { display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: center; margin: 0 -8px; }
+.row { display: grid; grid-template-columns: 10px 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 7px 4px 7px 8px; border-radius: 5px; }
+.rw:hover .row { background: var(--hover); }
+.row[aria-current="true"] { background: var(--sel) !important; }
 .row .sw { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
 .row .pn { font: 400 12px var(--mono); color: var(--muted); }
 .row[aria-current="true"] .pn { color: var(--accent); }
 .row .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .tag { font: 400 11px var(--mono); color: var(--faint); }
 .row .tag.p { color: var(--accent); }
+.rw.off .row { opacity: .45; }
+.eye { border: 0; background: none; width: 30px; height: 30px; display: grid; place-items: center; color: var(--faint); border-radius: 5px; padding: 0; }
+.eye:hover { color: var(--ink); background: var(--hover); }
+.eye svg { width: 16px; height: 16px; }
 .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
-.foot p + p { margin-top: 6px; }
-.toast { position: fixed; left: 50%; bottom: max(80px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 7px 12px; border-radius: 6px; font-size: 13px; z-index: 30; }
+.foot p { margin: 0; } .foot p + p { margin-top: 6px; }
+.toast { position: fixed; left: 50%; bottom: max(90px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 7px 12px; border-radius: 6px; font-size: 13px; z-index: 30; }
 
+@media (max-width: 1180px) { .hint { display: none; } }
 @media (max-width: 900px) {
   html, body { height: auto; }
   .app { grid-template-columns: minmax(0, 1fr); height: auto; }
-  .stage { height: 62vh; min-height: 380px; }
+  .stage { height: 68vh; min-height: 420px; }
   aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
-  .hint, .brand .rev { display: none; }
+  .tblock, .brand .rev { display: none; }
+  .views { flex-direction: row; top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 52px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); overflow-x: auto; }
+  .views kbd { display: none; }
+  .views .sep { width: 1px; height: auto; margin: 5px 3px; }
+  .secp { bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 100px); max-width: calc(100% - 24px); }
+  .secp input[type="range"] { width: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <div class="app">
-  <section class="stage" id="stage" aria-label="3D model of the Saltback drain node">
+  <section class="stage" id="stage" aria-label="3D CAD model of the Saltback drain node">
     <div class="brand"><b>Saltback</b><span class="rev" id="brandRev">DRAIN NODE</span></div>
-    <div class="hint">Drag to turn · scroll to zoom · click a part</div>
+    <nav class="views float" aria-label="Camera">
+      <button type="button" data-view="iso" aria-pressed="true">Iso <kbd>0</kbd></button>
+      <button type="button" data-view="front" aria-pressed="false">Front <kbd>1</kbd></button>
+      <button type="button" data-view="top" aria-pressed="false">Top <kbd>2</kbd></button>
+      <button type="button" data-view="right" aria-pressed="false">Right <kbd>3</kbd></button>
+      <button type="button" id="bFit">Fit <kbd>F</kbd></button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="bOrtho" aria-pressed="false">Ortho <kbd>O</kbd></button>
+      <button type="button" id="bGrid" aria-pressed="true">Grid <kbd>G</kbd></button>
+    </nav>
+    <div class="tblock float" aria-label="Title block">
+      <div class="wide"><span>Title</span><b id="tbTitle">Saltback drain node</b></div>
+      <div><span>Rev</span><b id="tbRev">B</b></div><div><span>Units</span><b>mm</b></div><div><span>View</span><b id="tbView">Iso · persp</b></div>
+      <div class="wide"><span>Showing</span><b id="tbPart">Full assembly</b></div>
+    </div>
+    <div class="hint">Drag to orbit · right-drag to pan · scroll to zoom<br>Click a part to select · Esc to clear</div>
     <div class="loading" id="loading">Loading model…</div>
     <div class="tip" id="tip" hidden></div>
-    <nav class="dock" aria-label="View">
-      <button type="button" data-mode="assembled" aria-pressed="true">Assembled</button>
-      <button type="button" data-mode="exploded" aria-pressed="false">Exploded</button>
+    <div class="mlabel" id="mlabel" hidden></div>
+    <div class="secp float" id="secp" hidden>
+      <span class="k">Cut</span>
+      <button type="button" data-axis="x" aria-pressed="true">X</button><button type="button" data-axis="y" aria-pressed="false">Y</button><button type="button" data-axis="z" aria-pressed="false">Z</button>
+      <input type="range" id="secR" min="0" max="1" step="0.001" value="0.5" aria-label="Section position">
+      <output id="secV" class="mono">x = 0.0 mm</output>
+      <button type="button" id="secFlip">Flip</button>
+    </div>
+    <nav class="dock float" aria-label="Display and tools">
+      <div class="seg" role="group" aria-label="Display">
+        <button type="button" data-disp="edges" aria-pressed="true">Shaded + edges</button>
+        <button type="button" data-disp="shaded" aria-pressed="false">Shaded</button>
+        <button type="button" data-disp="lines" aria-pressed="false">Hidden line</button>
+      </div>
       <span class="sep" aria-hidden="true"></span>
-      <button type="button" id="bSection" aria-pressed="false">Section</button>
       <button type="button" id="bXray" aria-pressed="false">X-ray</button>
+      <button type="button" id="bSection" aria-pressed="false">Section</button>
+      <button type="button" id="bMeasure" aria-pressed="false">Measure</button>
       <button type="button" id="bIsolate" aria-pressed="false">Isolate</button>
       <span class="sep" aria-hidden="true"></span>
-      <button type="button" id="bReset">Reset</button>
+      <label>Explode <input type="range" id="explodeR" min="0" max="1" step="0.01" value="0" aria-label="Explode"></label>
     </nav>
   </section>
   <aside class="pad" id="panel">
@@ -128,10 +198,11 @@ h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-
     <div class="facts" id="facts"></div>
     <div class="files" id="files"></div>
     <div id="card"></div>
+    <div class="treehead"><span id="treeCount">Parts</span><button type="button" id="showAll" hidden>Show all</button></div>
     <div id="groups"></div>
     <div class="foot">
-      <p>STEP opens in Fusion 360, SolidWorks, Onshape, FreeCAD and simulation tools such as Ansys. STL is for slicers and meshing. GLB opens in Blender and any glTF viewer.</p>
-      <p>Bought parts are simplified to their outside shape and mounting points from the maker's datasheet. Measure the probes before printing the probe head. Prices are approximate.</p>
+      <p>STEP opens in Fusion 360, SolidWorks, Onshape, FreeCAD and simulation tools such as Ansys, with a colour per body. STL is one watertight solid per part for slicers and meshing. GLB opens in Blender and any glTF viewer.</p>
+      <p id="footNote">Bought parts follow typical listings and datasheets: board outlines, pin pitch and connector sizes are real, small chips are placed to look right. Measure what arrives before printing. Prices are approximate.</p>
     </div>
   </aside>
 </div>

@@ -145,7 +145,14 @@ Built from the AliExpress parts list. 3D model: https://saltback.netlify.app/dev
 click away). Build guide: https://saltback.netlify.app/build/ (`build/index.html`): parts and totals, how it works,
 wiring diagram and table, module prep, board, box, firmware, bench calibration, install, data collection, battery life.
 
-- CAD: `device/cad/node_b.py` -> `device/out-b/` (31 part numbers; STEP + STL per part, assembly STEP + GLB, parts.json).
+- CAD: `device/cad/node_b.py` -> `device/out-b/` (33 part numbers, 627 bodies; STEP + STL per part, assembly STEP + GLB, parts.json).
+  Every bought part is detailed (boards, chips, gold header pins, USB-C ports, threads, knurls) with a finish per body, so STEP and
+  GLB carry real colours. STL is one watertight solid per part. Check with `python device/cad/check_exports.py device/out-b`.
+  With `GLTFPACK` set (npm install gltfpack) the viewer gets a meshopt-compressed copy (1.6 MB instead of 14 MB).
+- Drawings: `device/cad/drawings_b.py` -> `device/drawings/` (A3 sheets: assembly + parts list, box drilling template,
+  and dimensioned third-angle drawings of the four printed parts; SVG per sheet and one PDF).
+- Viewer: ortho/perspective, standard views, shaded/edges/hidden-line, section plane on X/Y/Z with filled caps, measure,
+  per-part show/hide, isolate, explode slider, grid and axis triad. Keys: 0-3 views, F fit, O ortho, S section, M measure.
   Checked with `python device/cad/check_exports.py device/out-b` and the Khronos glTF validator (no errors or warnings).
 - Firmware: `firmware/saltback_node_b/saltback_node_b.ino` (ESP32-C3 SuperMini, Modbus RTU sensor, two DS18B20s,
   DS3231, deep sleep, CSV log in flash, Wi-Fi download page opened by a phone hotspot named `saltback-collect`).

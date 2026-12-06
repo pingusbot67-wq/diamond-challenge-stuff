@@ -3,7 +3,7 @@
  "rev": "B",
  "title": "Rev B \u00b7 low-cost build",
  "units": "mm",
- "total_usd": 111,
+ "total_usd": 112,
  "subassemblies": {
   "B-100": "Enclosure",
   "B-200": "Electronics",
@@ -28,15 +28,19 @@
    "added": false,
    "subName": "Enclosure",
    "color": "#ccd1d6",
+   "finishes": [
+    "abs_grey"
+   ],
    "usd": 5.0,
    "usd_low": 4,
    "usd_high": 6,
    "size_mm": [
     115.0,
     90.0,
-    40.0
+    41.6
    ],
-   "volume_cm3": 68.8,
+   "volume_cm3": 69.72,
+   "volume_step_cm3": 69.72,
    "mass_g": null,
    "explode": [
     0,
@@ -46,6 +50,7 @@
    "nodes": [
     "B-101"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-101_box_base.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-101_box_base.stl"
@@ -54,28 +59,34 @@
   {
    "pn": "B-102",
    "key": "box_lid",
-   "name": "Junction box lid",
+   "name": "Junction box lid, gasket and screws",
    "sub": "B-100",
    "kind": "Purchased",
    "material": "ABS",
    "qty": 1,
    "buy": null,
    "search": null,
-   "note": "Comes with the box, with its gasket and four screws.",
+   "note": "Comes with the box, with its gasket and four captive screws.",
    "printed": false,
    "optional": false,
    "added": false,
    "subName": "Enclosure",
    "color": "#edf0f2",
+   "finishes": [
+    "abs_white",
+    "rubber",
+    "steel"
+   ],
    "usd": 0.0,
    "usd_low": 0.0,
    "usd_high": 0.0,
    "size_mm": [
     115.0,
     90.0,
-    15.0
+    15.4
    ],
-   "volume_cm3": 39.0,
+   "volume_cm3": 37.34,
+   "volume_step_cm3": 37.34,
    "mass_g": null,
    "explode": [
     0,
@@ -85,6 +96,7 @@
    "nodes": [
     "B-102"
    ],
+   "solids": 10,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-102_box_lid.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-102_box_lid.stl"
@@ -105,16 +117,21 @@
    "optional": false,
    "added": false,
    "subName": "Enclosure",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "plastic_black",
+    "rubber"
+   ],
    "usd": 1.2,
    "usd_low": 1,
    "usd_high": 1.5,
    "size_mm": [
-    21.9,
-    19.0,
-    24.2
+    20.5,
+    19.2,
+    26.1
    ],
-   "volume_cm3": 4.4,
+   "volume_cm3": 4.91,
+   "volume_step_cm3": 4.96,
    "mass_g": null,
    "explode": [
     0,
@@ -126,6 +143,7 @@
     "B-103-2",
     "B-103-3"
    ],
+   "solids": 5,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-103_cable_gland.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-103_cable_gland.stl"
@@ -146,16 +164,21 @@
    "optional": false,
    "added": false,
    "subName": "Enclosure",
-   "color": "#40454c",
+   "color": "#edede6",
+   "finishes": [
+    "plastic_black",
+    "plastic_white"
+   ],
    "usd": 1.5,
    "usd_low": 1,
    "usd_high": 2,
    "size_mm": [
-    19.6,
-    17.0,
-    13.0
+    16.2,
+    15.0,
+    17.0
    ],
-   "volume_cm3": 2.4,
+   "volume_cm3": 2.57,
+   "volume_step_cm3": 2.59,
    "mass_g": null,
    "explode": [
     0,
@@ -165,6 +188,7 @@
    "nodes": [
     "B-104"
    ],
+   "solids": 4,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-104_breather_vent.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-104_breather_vent.stl"
@@ -185,16 +209,22 @@
    "optional": false,
    "added": false,
    "subName": "Enclosure",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "led_red",
+    "plastic_black",
+    "rubber"
+   ],
    "usd": 2.5,
    "usd_low": 2,
    "usd_high": 3,
    "size_mm": [
     20.0,
     20.0,
-    62.0
+    66.5
    ],
-   "volume_cm3": 12.1,
+   "volume_cm3": 11.62,
+   "volume_step_cm3": 11.62,
    "mass_g": null,
    "explode": [
     0,
@@ -204,6 +234,7 @@
    "nodes": [
     "B-105"
    ],
+   "solids": 6,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-105_sp13_connector.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-105_sp13_connector.stl"
@@ -224,16 +255,20 @@
    "optional": false,
    "added": false,
    "subName": "Enclosure",
-   "color": "#edf0f2",
+   "color": "#f5f5f0",
+   "finishes": [
+    "silica"
+   ],
    "usd": 1.2,
    "usd_low": 1,
    "usd_high": 1.5,
    "size_mm": [
     40.0,
     28.0,
-    6.0
+    5.5
    ],
-   "volume_cm3": 6.6,
+   "volume_cm3": 4.74,
+   "volume_step_cm3": 4.74,
    "mass_g": null,
    "explode": [
     0,
@@ -243,6 +278,7 @@
    "nodes": [
     "B-106"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-106_desiccant.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-106_desiccant.stl"
@@ -258,22 +294,27 @@
    "qty": 1,
    "buy": null,
    "search": null,
-   "note": "Screws to the box's floor bosses; locates the battery holder and carries the perfboard on four standoffs.",
+   "note": "Screws to the box's floor bosses; locates the battery holder and carries the perfboard on four posts with M3 heat-set inserts.",
    "printed": true,
    "optional": false,
    "added": true,
    "subName": "Enclosure",
-   "color": "#40454c",
+   "color": "#3d424a",
+   "finishes": [
+    "asa_graphite",
+    "brass"
+   ],
    "usd": 1.0,
    "usd_low": 1,
    "usd_high": 1,
    "size_mm": [
     104.0,
     78.0,
-    27.5
+    25.5
    ],
-   "volume_cm3": 23.2,
-   "mass_g": 24.8,
+   "volume_cm3": 23.0,
+   "volume_step_cm3": 23.0,
+   "mass_g": 24.6,
    "explode": [
     0,
     -70,
@@ -282,6 +323,7 @@
    "nodes": [
     "B-107"
    ],
+   "solids": 5,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-107_mounting_plate.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-107_mounting_plate.stl"
@@ -302,25 +344,38 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#1a1c1f",
+   "color": "#121417",
+   "finishes": [
+    "ceramic",
+    "gold",
+    "ic",
+    "led_blue",
+    "led_red",
+    "metal",
+    "pcb_black",
+    "plastic_black",
+    "plastic_white"
+   ],
    "usd": 2.5,
    "usd_low": 2,
    "usd_high": 3,
    "size_mm": [
-    24.5,
+    23.6,
     18.0,
-    4.4
+    12.7
    ],
-   "volume_cm3": 0.8,
+   "volume_cm3": 0.84,
+   "volume_step_cm3": 0.86,
    "mass_g": null,
    "explode": [
     0,
-    -150,
+    -170,
     0
    ],
    "nodes": [
     "B-201"
    ],
+   "solids": 108,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-201_esp32_c3.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-201_esp32_c3.stl"
@@ -341,25 +396,36 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#1f408c",
+   "color": "#173885",
+   "finishes": [
+    "gold",
+    "ic",
+    "led_red",
+    "metal",
+    "pcb_blue",
+    "plastic_black",
+    "plastic_blue"
+   ],
    "usd": 1.5,
    "usd_low": 1,
    "usd_high": 2,
    "size_mm": [
     44.0,
     14.0,
-    12.7
+    20.1
    ],
-   "volume_cm3": 1.6,
+   "volume_cm3": 1.62,
+   "volume_step_cm3": 1.62,
    "mass_g": null,
    "explode": [
     0,
-    -150,
+    -170,
     0
    ],
    "nodes": [
     "B-202"
    ],
+   "solids": 60,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-202_rs485.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-202_rs485.stl"
@@ -380,25 +446,35 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#1f408c",
+   "color": "#173885",
+   "finishes": [
+    "gold",
+    "ic",
+    "led_red",
+    "metal",
+    "pcb_blue",
+    "plastic_black"
+   ],
    "usd": 1.5,
    "usd_low": 1,
    "usd_high": 2,
    "size_mm": [
     38.0,
     22.0,
-    7.0
+    12.6
    ],
-   "volume_cm3": 2.5,
+   "volume_cm3": 2.85,
+   "volume_step_cm3": 2.86,
    "mass_g": null,
    "explode": [
     0,
-    -150,
+    -170,
     0
    ],
    "nodes": [
     "B-203"
    ],
+   "solids": 111,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-203_ds3231.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-203_ds3231.stl"
@@ -419,25 +495,38 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#1f408c",
+   "color": "#173885",
+   "finishes": [
+    "brass",
+    "ceramic",
+    "gold",
+    "ic",
+    "metal",
+    "pcb_blue",
+    "plastic_black",
+    "plastic_blue",
+    "plastic_white"
+   ],
    "usd": 0.8,
    "usd_low": 0.5,
    "usd_high": 1,
    "size_mm": [
     36.0,
     17.0,
-    10.7
+    19.5
    ],
-   "volume_cm3": 1.3,
+   "volume_cm3": 1.4,
+   "volume_step_cm3": 1.4,
    "mass_g": null,
    "explode": [
     0,
-    -150,
+    -170,
     0
    ],
    "nodes": [
     "B-204"
    ],
+   "solids": 36,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-204_mt3608.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-204_mt3608.stl"
@@ -458,25 +547,36 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#1f408c",
+   "color": "#173885",
+   "finishes": [
+    "gold",
+    "ic",
+    "led_blue",
+    "led_red",
+    "metal",
+    "pcb_blue",
+    "plastic_black"
+   ],
    "usd": 0.8,
    "usd_low": 0.5,
    "usd_high": 1,
    "size_mm": [
-    29.0,
+    28.1,
     17.0,
-    4.4
+    12.9
    ],
-   "volume_cm3": 0.8,
+   "volume_cm3": 0.79,
+   "volume_step_cm3": 0.8,
    "mass_g": null,
    "explode": [
     0,
-    -150,
+    -170,
     0
    ],
    "nodes": [
     "B-205"
    ],
+   "solids": 79,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-205_tp4056.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-205_tp4056.stl"
@@ -497,25 +597,39 @@
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#17171a",
+   "color": "#145c38",
+   "finishes": [
+    "gold",
+    "ic",
+    "metal",
+    "pcb_green",
+    "plastic_black",
+    "resistor",
+    "wire_black",
+    "wire_blue",
+    "wire_red",
+    "wire_yellow"
+   ],
    "usd": 2.0,
    "usd_low": 1.5,
    "usd_high": 2.5,
    "size_mm": [
-    26.0,
-    16.0,
-    1.3
+    26.4,
+    20.3,
+    7.4
    ],
-   "volume_cm3": 0.1,
+   "volume_cm3": 0.45,
+   "volume_step_cm3": 0.51,
    "mass_g": null,
    "explode": [
     0,
-    -120,
+    -130,
     0
    ],
    "nodes": [
     "B-206"
    ],
+   "solids": 72,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-206_power_switches.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-206_power_switches.stl"
@@ -524,28 +638,34 @@
   {
    "pn": "B-207",
    "key": "perfboard",
-   "name": "Perfboard 9 x 7 cm + headers",
+   "name": "Perfboard 9 x 7 cm, header sockets, M3 screws",
    "sub": "B-200",
    "kind": "Purchased",
    "material": "FR4",
    "qty": 1,
    "buy": "https://www.aliexpress.us/w/wholesale-perfboard-9x7-double-sided.html",
    "search": "perfboard 9x7 double sided",
-   "note": "Holds every module; also heat shrink and 22 AWG silicone wire.",
+   "note": "Holds every module on header sockets, so modules can be swapped.",
    "printed": false,
    "optional": false,
    "added": false,
    "subName": "Electronics",
-   "color": "#b88c4c",
+   "color": "#c79e5c",
+   "finishes": [
+    "fr4",
+    "plastic_black",
+    "steel"
+   ],
    "usd": 3.2,
    "usd_low": 2.5,
    "usd_high": 4,
    "size_mm": [
     90.0,
     70.0,
-    1.6
+    10.1
    ],
-   "volume_cm3": 10.0,
+   "volume_cm3": 11.05,
+   "volume_step_cm3": 11.05,
    "mass_g": null,
    "explode": [
     0,
@@ -555,6 +675,7 @@
    "nodes": [
     "B-207"
    ],
+   "solids": 18,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-207_perfboard.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-207_perfboard.stl"
@@ -563,7 +684,7 @@
   {
    "pn": "B-208",
    "key": "screw_terminals",
-   "name": "Screw terminals, 5.08 mm (4-pin + 3-pin)",
+   "name": "Screw terminals, 5.08 mm, 4 pin",
    "sub": "B-200",
    "kind": "Purchased",
    "material": "PA + brass",
@@ -575,29 +696,84 @@
    "optional": false,
    "added": true,
    "subName": "Electronics",
-   "color": "#218c4c",
+   "color": "#1f8547",
+   "finishes": [
+    "metal",
+    "terminal_green"
+   ],
    "usd": 0.8,
    "usd_low": 0.5,
    "usd_high": 1,
    "size_mm": [
     20.3,
-    7.5,
-    10.0
+    7.6,
+    13.5
    ],
-   "volume_cm3": 1.4,
+   "volume_cm3": 1.08,
+   "volume_step_cm3": 1.08,
    "mass_g": null,
    "explode": [
     0,
-    -120,
+    -130,
     0
    ],
    "nodes": [
     "B-208-1",
     "B-208-2"
    ],
+   "solids": 13,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-208_screw_terminals.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-208_screw_terminals.stl"
+   }
+  },
+  {
+   "pn": "B-209",
+   "key": "harness",
+   "name": "Wiring, 22 AWG silicone",
+   "sub": "B-200",
+   "kind": "Purchased",
+   "material": "Silicone + copper",
+   "qty": 1,
+   "buy": null,
+   "search": null,
+   "note": "Part of the build supplies. Runs on the perfboard under the raised modules.",
+   "printed": false,
+   "optional": false,
+   "added": true,
+   "subName": "Electronics",
+   "color": "#cc1f1a",
+   "finishes": [
+    "wire_black",
+    "wire_blue",
+    "wire_green",
+    "wire_red",
+    "wire_white",
+    "wire_yellow"
+   ],
+   "usd": 0.0,
+   "usd_low": 0,
+   "usd_high": 0,
+   "size_mm": [
+    84.2,
+    68.2,
+    5.5
+   ],
+   "volume_cm3": 0.68,
+   "volume_step_cm3": 0.68,
+   "mass_g": null,
+   "explode": [
+    0,
+    -100,
+    0
+   ],
+   "nodes": [
+    "B-209"
+   ],
+   "solids": 7,
+   "files": {
+    "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-209_harness.step",
+    "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-209_harness.stl"
    }
   },
   {
@@ -615,16 +791,23 @@
    "optional": false,
    "added": false,
    "subName": "Power",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "metal",
+    "plastic_black",
+    "wire_black",
+    "wire_red"
+   ],
    "usd": 1.2,
    "usd_low": 1,
    "usd_high": 1.5,
    "size_mm": [
-    77.0,
+    86.8,
     41.0,
     20.0
    ],
-   "volume_cm3": 22.5,
+   "volume_cm3": 22.33,
+   "volume_step_cm3": 22.66,
    "mass_g": null,
    "explode": [
     0,
@@ -634,6 +817,7 @@
    "nodes": [
     "B-301"
    ],
+   "solids": 15,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-301_battery_holder.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-301_battery_holder.stl"
@@ -654,16 +838,22 @@
    "optional": false,
    "added": false,
    "subName": "Power",
-   "color": "#2e5c9e",
+   "color": "#29579e",
+   "finishes": [
+    "cell_blue",
+    "metal",
+    "plastic_white"
+   ],
    "usd": 12.0,
    "usd_low": 10,
    "usd_high": 14,
    "size_mm": [
-    66.2,
-    18.5,
-    18.5
+    66.3,
+    18.4,
+    18.4
    ],
-   "volume_cm3": 17.5,
+   "volume_cm3": 17.31,
+   "volume_step_cm3": 17.31,
    "mass_g": null,
    "explode": [
     0,
@@ -674,6 +864,7 @@
     "B-302-1",
     "B-302-2"
    ],
+   "solids": 4,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-302_cell_18650.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-302_cell_18650.stl"
@@ -694,25 +885,34 @@
    "optional": false,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "graphite",
+    "plastic_black",
+    "plastic_white",
+    "rubber",
+    "steel"
+   ],
    "usd": 47.5,
    "usd_low": 35,
    "usd_high": 60,
    "size_mm": [
-    30.0,
-    30.0,
-    192.0
+    30.3,
+    30.3,
+    200.0
    ],
-   "volume_cm3": 102.1,
+   "volume_cm3": 107.65,
+   "volume_step_cm3": 119.02,
    "mass_g": null,
    "explode": [
     0,
     0,
-    70
+    80
    ],
    "nodes": [
     "B-401"
    ],
+   "solids": 11,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-401_ec_sensor.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-401_ec_sensor.stl"
@@ -733,7 +933,10 @@
    "optional": false,
    "added": true,
    "subName": "Sensors & probe guard",
-   "color": "#dbdedb",
+   "color": "#dee0de",
+   "finishes": [
+    "pvc"
+   ],
    "usd": 8.0,
    "usd_low": 6,
    "usd_high": 10,
@@ -742,8 +945,9 @@
     60.3,
     300.0
    ],
-   "volume_cm3": 188.9,
-   "mass_g": 264.4,
+   "volume_cm3": 188.65,
+   "volume_step_cm3": 188.65,
+   "mass_g": 264.1,
    "explode": [
     0,
     0,
@@ -752,6 +956,7 @@
    "nodes": [
     "B-402"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-402_guard_tube.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-402_guard_tube.stl"
@@ -773,6 +978,9 @@
    "added": true,
    "subName": "Sensors & probe guard",
    "color": "#e8590d",
+   "finishes": [
+    "asa_orange"
+   ],
    "usd": 1.0,
    "usd_low": 1,
    "usd_high": 1,
@@ -781,19 +989,65 @@
     66.3,
     32.0
    ],
-   "volume_cm3": 39.8,
+   "volume_cm3": 39.86,
+   "volume_step_cm3": 39.86,
    "mass_g": 42.6,
    "explode": [
     0,
     0,
-    70
+    80
    ],
    "nodes": [
     "B-403"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-403_sensor_head.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-403_sensor_head.stl"
+   }
+  },
+  {
+   "pn": "B-411",
+   "key": "hose_clamp",
+   "name": "Hose clamp, stainless, 32-50 mm",
+   "sub": "B-400",
+   "kind": "Hardware store",
+   "material": "Stainless",
+   "qty": 1,
+   "buy": null,
+   "search": null,
+   "note": "Clamps the sensor head's collar around the sensor's thread.",
+   "printed": false,
+   "optional": false,
+   "added": true,
+   "subName": "Sensors & probe guard",
+   "color": "#b2b8bd",
+   "finishes": [
+    "steel"
+   ],
+   "usd": 1.5,
+   "usd_low": 1,
+   "usd_high": 2,
+   "size_mm": [
+    44.9,
+    39.2,
+    9.0
+   ],
+   "volume_cm3": 1.05,
+   "volume_step_cm3": 1.05,
+   "mass_g": null,
+   "explode": [
+    0,
+    0,
+    110
+   ],
+   "nodes": [
+    "B-411"
+   ],
+   "solids": 2,
+   "files": {
+    "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-411_hose_clamp.step",
+    "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-411_hose_clamp.stl"
    }
   },
   {
@@ -806,22 +1060,26 @@
    "qty": 1,
    "buy": null,
    "search": null,
-   "note": "Slots let silt wash out.",
+   "note": "Slots let silt wash out; ribs give grip.",
    "printed": true,
    "optional": false,
    "added": true,
    "subName": "Sensors & probe guard",
    "color": "#e8590d",
+   "finishes": [
+    "asa_orange"
+   ],
    "usd": 1.0,
    "usd_low": 1,
    "usd_high": 1,
    "size_mm": [
-    66.7,
-    66.7,
+    68.9,
+    68.9,
     28.0
    ],
-   "volume_cm3": 23.4,
-   "mass_g": 25.1,
+   "volume_cm3": 23.64,
+   "volume_step_cm3": 23.64,
+   "mass_g": 25.3,
    "explode": [
     0,
     0,
@@ -830,6 +1088,7 @@
    "nodes": [
     "B-404"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-404_silt_cap.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-404_silt_cap.stl"
@@ -850,16 +1109,21 @@
    "optional": false,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "rubber",
+    "steel"
+   ],
    "usd": 2.2,
    "usd_low": 2,
    "usd_high": 2.5,
    "size_mm": [
-    6.0,
-    6.0,
-    62.0
+    6.6,
+    6.6,
+    64.0
    ],
-   "volume_cm3": 1.6,
+   "volume_cm3": 1.89,
+   "volume_step_cm3": 2.01,
    "mass_g": null,
    "explode": [
     0,
@@ -869,6 +1133,7 @@
    "nodes": [
     "B-405"
    ],
+   "solids": 2,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-405_ds18b20_air.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-405_ds18b20_air.stl"
@@ -889,16 +1154,21 @@
    "optional": false,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "rubber",
+    "steel"
+   ],
    "usd": 0.0,
    "usd_low": 0,
    "usd_high": 0,
    "size_mm": [
-    62.0,
-    6.0,
-    6.0
+    64.0,
+    6.6,
+    6.6
    ],
-   "volume_cm3": 1.6,
+   "volume_cm3": 1.89,
+   "volume_step_cm3": 2.01,
    "mass_g": null,
    "explode": [
     0,
@@ -908,6 +1178,7 @@
    "nodes": [
     "B-406"
    ],
+   "solids": 2,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-406_ds18b20_surface.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-406_ds18b20_surface.stl"
@@ -928,7 +1199,10 @@
    "optional": false,
    "added": true,
    "subName": "Sensors & probe guard",
-   "color": "#b8bdc2",
+   "color": "#d4d6db",
+   "finishes": [
+    "foil"
+   ],
    "usd": 2.5,
    "usd_low": 2,
    "usd_high": 3,
@@ -937,7 +1211,8 @@
     25.0,
     0.1
    ],
-   "volume_cm3": 0.1,
+   "volume_cm3": 0.12,
+   "volume_step_cm3": 0.12,
    "mass_g": null,
    "explode": [
     0,
@@ -947,6 +1222,7 @@
    "nodes": [
     "B-407"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-407_foil_tape.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-407_foil_tape.stl"
@@ -967,16 +1243,22 @@
    "optional": true,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "plastic_black",
+    "rubber",
+    "steel"
+   ],
    "usd": 40.0,
    "usd_low": 30,
    "usd_high": 50,
    "size_mm": [
     27.0,
     27.0,
-    99.0
+    105.0
    ],
-   "volume_cm3": 45.6,
+   "volume_cm3": 47.36,
+   "volume_step_cm3": 47.36,
    "mass_g": null,
    "explode": [
     80,
@@ -986,6 +1268,7 @@
    "nodes": [
     "B-408"
    ],
+   "solids": 4,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-408_level_sensor.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-408_level_sensor.stl"
@@ -1007,16 +1290,20 @@
    "added": true,
    "subName": "Mounting",
    "color": "#e8590d",
+   "finishes": [
+    "asa_orange"
+   ],
    "usd": 1.0,
    "usd_low": 1,
    "usd_high": 1,
    "size_mm": [
     150.0,
-    5.0,
+    6.0,
     112.0
    ],
-   "volume_cm3": 70.0,
-   "mass_g": 74.9,
+   "volume_cm3": 83.44,
+   "volume_step_cm3": 83.44,
+   "mass_g": 89.3,
    "explode": [
     0,
     60,
@@ -1025,6 +1312,7 @@
    "nodes": [
     "B-501"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-501_wall_plate.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-501_wall_plate.stl"
@@ -1045,16 +1333,20 @@
    "optional": false,
    "added": true,
    "subName": "Mounting",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "steel"
+   ],
    "usd": 2.5,
    "usd_low": 2,
    "usd_high": 3,
    "size_mm": [
-    12.0,
-    47.2,
-    12.0
+    14.0,
+    51.2,
+    14.0
    ],
-   "volume_cm3": 1.5,
+   "volume_cm3": 1.61,
+   "volume_step_cm3": 1.61,
    "mass_g": null,
    "explode": [
     0,
@@ -1067,6 +1359,7 @@
     "B-502-3",
     "B-502-4"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-502_concrete_screw.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-502_concrete_screw.stl"
@@ -1075,10 +1368,10 @@
   {
    "pn": "B-503",
    "key": "box_screw",
-   "name": "M4 x 12 pan-head + heat-set insert",
+   "name": "M4 x 12 pan-head + brass heat-set insert",
    "sub": "B-500",
    "kind": "Hardware store",
-   "material": "Stainless",
+   "material": "Stainless + brass",
    "qty": 4,
    "buy": null,
    "search": null,
@@ -1087,16 +1380,21 @@
    "optional": false,
    "added": true,
    "subName": "Mounting",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "brass",
+    "steel"
+   ],
    "usd": 1.2,
    "usd_low": 1,
    "usd_high": 1.5,
    "size_mm": [
-    7.2,
-    7.2,
-    14.6
+    8.0,
+    8.0,
+    13.1
    ],
-   "volume_cm3": 0.3,
+   "volume_cm3": 0.31,
+   "volume_step_cm3": 0.32,
    "mass_g": null,
    "explode": [
     0,
@@ -1109,6 +1407,7 @@
     "B-503-3",
     "B-503-4"
    ],
+   "solids": 2,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-503_box_screw.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-503_box_screw.stl"
@@ -1129,16 +1428,21 @@
    "optional": false,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "plastic_black",
+    "wire_black"
+   ],
    "usd": 0.0,
    "usd_low": 0.0,
    "usd_high": 0.0,
    "size_mm": [
-    86.7,
-    22.2,
-    364.5
+    86.6,
+    22.3,
+    356.6
    ],
-   "volume_cm3": 7.9,
+   "volume_cm3": 7.31,
+   "volume_step_cm3": 7.31,
    "mass_g": null,
    "explode": [
     0,
@@ -1148,6 +1452,7 @@
    "nodes": [
     "B-409"
    ],
+   "solids": 3,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-409_probe_cables.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-409_probe_cables.stl"
@@ -1168,17 +1473,21 @@
    "optional": true,
    "added": false,
    "subName": "Sensors & probe guard",
-   "color": "#17171a",
+   "color": "#1a1a1c",
+   "finishes": [
+    "plastic_black"
+   ],
    "usd": 0.0,
    "usd_low": 0.0,
    "usd_high": 0.0,
    "size_mm": [
     21.2,
-    29.7,
-    451.8
+    29.6,
+    444.8
    ],
-   "volume_cm3": 9.6,
-   "mass_g": 13.5,
+   "volume_cm3": 9.47,
+   "volume_step_cm3": 9.47,
+   "mass_g": 13.3,
    "explode": [
     0,
     0,
@@ -1187,6 +1496,7 @@
    "nodes": [
     "B-410"
    ],
+   "solids": 1,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-410_level_cable.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-410_level_cable.stl"
@@ -1195,7 +1505,7 @@
   {
    "pn": "B-504",
    "key": "tether",
-   "name": "Stainless tether, 1.5 mm wire rope",
+   "name": "Stainless tether, 1.5 mm wire rope + ferrules",
    "sub": "B-500",
    "kind": "Hardware store",
    "material": "Stainless",
@@ -1207,16 +1517,21 @@
    "optional": false,
    "added": true,
    "subName": "Mounting",
-   "color": "#b8bdc2",
+   "color": "#b2b8bd",
+   "finishes": [
+    "metal",
+    "steel"
+   ],
    "usd": 5.0,
    "usd_low": 4,
    "usd_high": 6,
    "size_mm": [
-    68.6,
-    66.9,
-    231.7
+    69.2,
+    64.7,
+    231.4
    ],
-   "volume_cm3": 0.5,
+   "volume_cm3": 0.56,
+   "volume_step_cm3": 0.56,
    "mass_g": null,
    "explode": [
     0,
@@ -1226,15 +1541,52 @@
    "nodes": [
     "B-504"
    ],
+   "solids": 3,
    "files": {
     "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/step/B-504_tether.step",
     "stl": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/stl/B-504_tether.stl"
    }
   }
  ],
+ "finishes": {
+  "abs_grey": "#ccd1d6",
+  "abs_white": "#edf0f2",
+  "asa_graphite": "#3d424a",
+  "asa_orange": "#e8590d",
+  "pcb_blue": "#173885",
+  "pcb_black": "#121417",
+  "pcb_green": "#145c38",
+  "fr4": "#c79e5c",
+  "ic": "#0f0f12",
+  "metal": "#cccfd1",
+  "steel": "#b2b8bd",
+  "gold": "#dbad42",
+  "brass": "#c79e47",
+  "plastic_black": "#1a1a1c",
+  "plastic_white": "#edede6",
+  "plastic_blue": "#245cc7",
+  "terminal_green": "#1f8547",
+  "rubber": "#212124",
+  "ceramic": "#d6ccb2",
+  "resistor": "#d4bd94",
+  "led_red": "#e01f1a",
+  "led_blue": "#336bf2",
+  "cell_blue": "#29579e",
+  "pvc": "#dee0de",
+  "graphite": "#333338",
+  "wire_red": "#cc1f1a",
+  "wire_black": "#141417",
+  "wire_yellow": "#ebbd1a",
+  "wire_green": "#1a8c4c",
+  "wire_blue": "#265cd1",
+  "wire_white": "#ebebeb",
+  "foil": "#d4d6db",
+  "silica": "#f5f5f0"
+ },
  "assembly": {
   "step": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/saltback-node.step",
   "glb": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/blob/claude/clever-fermi-0by41q/saltback/device/out-b/saltback-node.glb"
  },
+ "drawings": "https://saltback.netlify.app/device/drawings/",
  "tree": "https://github.com/pingusbot67-wq/diamond-challenge-stuff/tree/claude/clever-fermi-0by41q/saltback/device/out-b"
 }

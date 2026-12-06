@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltback Rev B Drawings</title>
+<style>
+:root { --bg: #e9ecef; --ink: #14171a; --muted: #5f6770; --accent: #e8590c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111315; --ink: #eceef0; --muted: #9aa3ad; --accent: #ff7a33; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+header { max-width: 1200px; margin: 0 auto; padding: 24px 16px 8px; }
+h1 { font-size: 20px; margin: 0; } p { color: var(--muted); margin: 4px 0 0; } a { color: var(--accent); }
+nav { margin-top: 8px; font: 12.5px "IBM Plex Mono", ui-monospace, monospace; }
+.sheet { max-width: 1200px; margin: 16px auto; padding: 0 16px; scroll-margin-top: 12px; }
+.sheet img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+@page { size: 420mm 297mm; margin: 0; }
+@media print { header { display: none; } body { background: #fff; } .sheet { margin: 0; padding: 0; max-width: none; page-break-after: always; }
+  .sheet img { width: 420mm; height: 297mm; box-shadow: none; } }
+</style>
+<header><h1>Saltback drain node · Rev B drawings</h1>
+<p>Hidden-line views of the same solids as the STEP files, third-angle, in millimetres. <a href="saltback-drawings-rev-b.pdf">Download all sheets as one PDF (A3)</a> · <a href="../viewer/">3D model</a></p>
+<nav><a href="#b-000">B-000</a> · <a href="#b-101">B-101</a> · <a href="#b-107">B-107</a> · <a href="#b-403">B-403</a> · <a href="#b-404">B-404</a> · <a href="#b-501">B-501</a></nav></header>
+<section class="sheet" id="b-000"><img src="b-000.svg" alt="Rev B assembly and parts list"></section>
+<section class="sheet" id="b-101"><img src="b-101.svg" alt="B-101 drilling template"></section>
+<section class="sheet" id="b-107"><img src="b-107.svg" alt="B-107 Mounting plate"></section>
+<section class="sheet" id="b-403"><img src="b-403.svg" alt="B-403 Sensor head"></section>
+<section class="sheet" id="b-404"><img src="b-404.svg" alt="B-404 Silt cap"></section>
+<section class="sheet" id="b-501"><img src="b-501.svg" alt="B-501 Wall plate"></section>

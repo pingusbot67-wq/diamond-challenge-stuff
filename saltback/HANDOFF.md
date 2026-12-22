@@ -22,6 +22,8 @@ or Google Colab.
   same URL to keep the link. Page capabilities: `downloads`, and `mcp` Google Drive `create_file`
   ("Send to Google Sheets" button, never verified with a real call).
 
+- Diamond Challenge deck, submission kit, narrative and handout: see `pitch/README.md`.
+
 ## Current state of the website (what the owner liked)
 - Plain, minimal data-collection tool, NOT a pitch deck: black and white, system font, text sidebar, thin rules,
   tables first, no cards, no accent colour. Colour only for small status squares and red icy times.

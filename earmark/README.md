@@ -1,5 +1,7 @@
 # Earmark prototypes
 
+**Website: https://earmark-headphones.netlify.app** (its files are in `site/`)
+
 Three easy-to-build prototypes of Earmark, headphones that keep the sounds that matter.
 Nothing here has been built or tested yet. Have someone qualified check a design before anyone wears or uses it.
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earmark: keep the sounds that matter</title>
+<meta name="description" content="Headphones that use AI to keep the sounds you need and quiet the rest. See three prototypes in 3D and hear the sound demo.">
+<meta property="og:title" content="Earmark: keep the sounds that matter"><meta property="og:description" content="Three prototypes in 3D, build guides and a real AI sound demo.">
+<meta property="og:image" content="https://earmark-headphones.netlify.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 19a10 10 0 0 1 20 0' fill='none' stroke='%2322323a' stroke-width='3'/%3E%3Crect x='3' y='17' width='7' height='11' rx='3' fill='%23d9643a'/%3E%3Crect x='22' y='17' width='7' height='11' rx='3' fill='%23d9643a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
+<nav class="in"><a class="logo" href="#top">earmark</a><span><a href="#prototypes">Prototypes</a><a href="#sound">Sound demo</a><a href="#status">Where it stands</a></span></nav>
+<header class="in" id="top"><h1>Keep the sounds that matter</h1><p>Earmark is a headphone idea for autistic kids and teens in noisy classrooms. AI keeps the sounds they choose, like a voice, and quiets the rest.</p></header>
+<div class="stage" id="prototypes"><div class="in">
+<div class="pick" id="pick" role="tablist" aria-label="Prototypes"></div>
+<div class="work">
+ <div class="view"><canvas id="gl" aria-label="3D model. Drag to turn it."></canvas><p id="tip">Loading the 3D model</p>
+  <div class="ctl"><label for="ex">Take apart</label><input type="range" id="ex" min="0" max="1" step="0.01" value="0"><button id="reset" class="small">Reset view</button></div></div>
+ <div class="side"><div class="tabs" id="tabs" role="tablist" aria-label="Details"></div><div id="panel"></div></div>
+</div></div></div>
+<section class="in" id="sound"><h2>Hear it work</h2><p>Press Play, then turn Earmark on. This is real AI output, made earlier from recordings mixed on a computer. Headphones work best.</p></section>
+<div class="stage"><div class="in">
+<div class="bar"><button id="play" disabled>Loading</button><button id="on" class="sw" role="switch" aria-checked="false"><i></i><span>Earmark is off</span></button><button id="quiet">Quiet now</button></div>
+<div id="lanes"></div><p id="say" aria-live="polite"></p></div></div>
+<section class="in"><div class="nums">
+<p><b>38 dB</b>quieter typing in the gaps between words. That is the middle result of 30 test mixes, which ranged from 26 to 39 dB. Four had no clear gaps to measure.</p>
+<p><b>20</b>kinds of sound the AI already knows, such as voices, door knocks, typing, dogs, sirens and music.</p>
+<p><b>9 ms</b>of sound handled at a time, so the same AI can be built to run live.</p></div></section>
+<section class="in" id="status"><h2>Where it stands</h2><div class="two">
+<div><h3>Done</h3><ul><li>Three prototypes designed in full 3D, with build guides and files</li><li>AI tested on 30 classroom-style sound mixes</li></ul></div>
+<div><h3>Still to do</h3><ul><li>Build and test a physical prototype</li><li>Make the app that connects the prototypes to the AI</li><li>Try it with students, families and teachers</li></ul></div></div>
+<h3>Good to know</h3><ul>
+<li>The kept voice changes a little and can sound duller. A basic speech-to-text test understood more words in two of three voices, and fewer in the third.</li>
+<li>It keeps every voice, not only the teacher’s.</li>
+<li><strong>Fire alarms may not come through.</strong> They are not a sound this AI was trained on. Never rely on Earmark to hear one, and never use it near traffic.</li>
+<li>These are early designs. Have someone qualified check one before anyone wears or uses it, and never skip the volume limit in the guides.</li></ul></section>
+<footer><div class="in"><p>Built on open research from the University of Washington: <a href="https://github.com/vb000/SemanticHearing">Semantic Hearing</a> (code under the MIT license). We used their trained model as it is.</p>
+<p>Sounds: voice from <a href="https://www.openslr.org/12">LibriSpeech</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), reading Jane Austen and standing in for a teacher. Typing by bsumusictech (CC0). Door knock by <a href="https://www.freesound.org/people/Omar%20Alvarado/sounds/182023/">Omar Alvarado</a> (CC BY), shortened. Mixed using MIT’s KEMAR ear recordings by Gardner and Martin.</p></div></footer>
+<script type="module" src="app.js"></script></body></html>

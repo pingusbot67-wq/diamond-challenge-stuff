@@ -14,3 +14,10 @@ Nothing here has been built or tested yet. Have someone qualified check a design
 - Print the PDFs at 100% size.
 
 Always use a volume-limiting cable (85 dB type), and check the loudest level with a sound meter before a child wears one.
+
+## Sound demo
+
+`audio-demo/index.html` is a before and after demo. Open it in any browser; it needs no internet except for its font.
+`audio-demo/earmark-before-after.mp3` is a 14-second clip: the first 7 seconds are the noisy room, the rest is with Earmark on.
+
+It uses the trained [Semantic Hearing](https://github.com/vb000/SemanticHearing) model from the University of Washington on computer-made mixes. Sound credits are at the bottom of the page.
